@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Mevalar O‘yini</title>
+  <style>
+    body { background:#3b0066; color:white; text-align:center; font-family:Arial; }
+    .option { background:#4a148c; margin:10px; padding:15px; border-radius:10px; cursor:pointer; }
+    .option:hover { background:#6a1b9a; }
+  </style>
+</head>
+<body>
+  <h1> 🍇🍉🍒Mevalar O‘yini</h1>
+  <h2 id="score">Ball: 0</h2>
+  <p id="question"></p>
+  <div id="options"></div>
+  <button onclick="location.href='index.html'">⬅️ Orqaga</button>
+
+  <script>
+    let score = 0;
+    let currentQuestion = 0;
+
+    const questions = [
+      { text: "Qaysi meva qizil rangda?", options:[
+  {answer:"Olma / Apple / Яблоко", correct:true},
+  {answer:"Uzum / Grapes / Виноград", correct:false},
+  {answer:"Limon / Lemon / Лимон", correct:false}
+]},
+{ text: "Qaysi meva sariq rangda?", options:[
+  {answer:"Limon / Lemon / Лимон", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva tropik?", options:[
+  {answer:"Banan / Banana / Банан", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva apelsin rangda?", options:[
+  {answer:"Apelsin / Orange / Апельсин", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva ko‘k rangda?", options:[
+  {answer:"Ko‘k uzum / Blue grapes / Синие виноград", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Limon / Lemon / Лимон", correct:false}
+]},
+{ text: "Qaysi meva uzun shaklda?", options:[
+  {answer:"Banan / Banana / Банан", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva nordon?", options:[
+  {answer:"Limon / Lemon / Лимон", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Banan / Banana / Банан", correct:false}
+]},
+{ text: "Qaysi meva shirin?", options:[
+  {answer:"Uzum / Grapes / Виноград", correct:true},
+  {answer:"Limon / Lemon / Лимон", correct:false},
+  {answer:"Olma / Apple / Яблоко", correct:false}
+]},
+{ text: "Qaysi meva qishda ko‘p yeyiladi?", options:[
+  {answer:"Mandarin / Mandarin / Мандарин", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva yozda ko‘p yeyiladi?", options:[
+  {answer:"Tarvuz / Watermelon / Арбуз", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Limon / Lemon / Лимон", correct:false}
+]},
+{ text: "Qaysi meva yirik?", options:[
+  {answer:"Qovun / Melon / Дыня", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva kichkina?", options:[
+  {answer:"Gilos / Cherry / Вишня", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Banan / Banana / Банан", correct:false}
+]},
+{ text: "Qaysi meva ko‘p donali?", options:[
+  {answer:"Anor / Pomegranate / Гранат", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Limon / Lemon / Лимон", correct:false}
+]},
+{ text: "Qaysi meva qora rangda?", options:[
+  {answer:"Qora uzum / Black grapes / Черный виноград", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Banan / Banana / Банан", correct:false}
+]},
+{ text: "Qaysi meva ko‘p suvli?", options:[
+  {answer:"Tarvuz / Watermelon / Арбуз", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Limon / Lemon / Лимон", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq vitamin C ga boy?", options:[
+  {answer:"Apelsin / Orange / Апельсин", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq kaliyga boy?", options:[
+  {answer:"Banan / Banana / Банан", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Mandarin / Mandarin / Мандарин", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq bahorda chiqadi?", options:[
+  {answer:"Gilos / Cherry / Вишня", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq kuzda chiqadi?", options:[
+  {answer:"Olma / Apple / Яблоко", correct:true},
+  {answer:"Tarvuz / Watermelon / Арбуз", correct:false},
+  {answer:"Mandarin / Mandarin / Мандарин", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq qishda chiqadi?", options:[
+  {answer:"Mandarin / Mandarin / Мандарин", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq yozda chiqadi?", options:[
+  {answer:"Tarvuz / Watermelon / Арбуз", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Limon / Lemon / Лимон", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq tropik o‘lkada o‘sadi?", options:[
+  {answer:"Ananas / Pineapple / Ананас", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq shirinliklarda ishlatiladi?", options:[
+  {answer:"Olma / Apple / Яблоко", correct:true},
+  {answer:"Limon / Lemon / Лимон", correct:false},
+  {answer:"Mandarin / Mandarin / Мандарин", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq sharbat qilinadi?", options:[
+  {answer:"Apelsin / Orange / Апельсин", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq quritiladi?", options:[
+  {answer:"Uzum / Grapes / Виноград", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Mandarin / Mandarin / Мандарин", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq murabbo qilinadi?", options:[
+  {answer:"Gilos / Cherry / Вишня", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Limon / Lemon / Лимон", correct:false}
+]},
+{ text: "Qaysi meva ko‘proq vitaminlarga boy?", options:[
+  {answer:"Anor / Pomegranate / Гранат", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Limon / Lemon / Лимон", correct:false}
+]}
+]; // 👉 bu yerda savollar massivini yopish kerak
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function showQuestion(){
+      document.getElementById("question").innerText = questions[currentQuestion].text;
+      let optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+      let shuffledOptions = shuffle([...questions[currentQuestion].options]);
+      shuffledOptions.forEach(opt => {
+        let btn = document.createElement("div");
+        btn.className = "option";
+        btn.innerText = opt.answer;
+        btn.onclick = () => checkAnswer(opt.correct);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(correct){
+      if(correct){
+        score++;
+        alert("To‘g‘ri!");
+      } else {
+        alert("Xato!");
+      }
+      document.getElementById('score').innerText = "Ball: " + score;
+      currentQuestion++;
+      if(currentQuestion < questions.length){
+        showQuestion();
+      } else {
+        alert("O‘yin tugadi! Yakuniy ball: " + score);
+      }
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
+<script>
+  // Kamalak fon animatsiyasi
+  const rainbowStyle=document.createElement("style");
+  rainbowStyle.innerHTML=`
+    body {
+      background: linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet);
+      background-size: 400% 400%;
+      animation: rainbowMove 20s ease infinite;
+    }
+    @keyframes rainbowMove {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+    .star {
+      position: fixed;
+      font-size: 24px;
+      animation: flyStar 4s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes flyStar {
+      0% { transform: scale(1) translateY(0); opacity:1; }
+      100% { transform: scale(3) translateY(-400px); opacity:0; }
+    }
+    .bombText {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 48px;
+      font-weight: bold;
+      color: red;
+      animation: bombExplode 1.2s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes bombExplode {
+      0% { transform: translate(-50%, -50%) scale(1); opacity:1; color:red; }
+      50% { transform: translate(-50%, -50%) scale(2); opacity:0.8; color:orange; }
+      100% { transform: translate(-50%, -50%) scale(3); opacity:0; color:yellow; }
+    }
+    .particle {
+      position: fixed;
+      font-size: 20px;
+      animation: fall 1.5s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0); opacity:1; }
+      100% { transform: translateY(200px); opacity:0; }
+    }
+  `;
+  document.head.appendChild(rainbowStyle);
+
+  // Yulduzcha mushakbozlik
+  function showStars(){
+    for(let i=0;i<450;i++){ // juda ko‘p yulduzcha
+      let star=document.createElement("div");
+      star.className="star";
+      star.innerText="★";
+      star.style.left=Math.random()*100+"vw";
+      star.style.top=Math.random()*100+"vh";
+      star.style.color=["yellow","white","gold","lightblue","pink","violet"][Math.floor(Math.random()*6)];
+      document.body.appendChild(star);
+      setTimeout(()=>star.remove(),50000);
+    }
+  }
+
+  // Bomba portlashi
+  function showBomb(){
+    let bomb=document.createElement("div");
+    bomb.className="bombText";
+    bomb.innerText="😱Afsus,☠️Xato!";
+    document.body.appendChild(bomb);
+    setTimeout(()=>bomb.remove(),1200);
+
+    // Kamalak zarrachalar
+    for(let i=0;i<200;i++){
+      let p=document.createElement("div");
+      p.className="particle";
+      p.innerText="☠️";
+      p.style.left=Math.random()*100+"vw";
+      p.style.top=Math.random()*100+"vh";
+      p.style.color=["red","orange","yellow","green","blue","indigo","violet"][Math.floor(Math.random()*7)];
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),3500);
+    }
+  }
+
+  // checkAnswer funksiyasini yangilash
+  function checkAnswer(correct){
+    if(correct){
+      score++;
+      document.getElementById('score').innerText="Ball: "+score;
+      showStars(); // >✨ yulduzcha mushakbozlik
+    } else {
+      showBomb(); // 💣 bomba portlashi
+    }
+    currentQuestion++;
+    if(currentQuestion<questions.length){
+      showQuestion();
+    } else {
+      alert("O‘yin tugadi! Yakuniy ball: "+score);
+    }
+  }
+</script>

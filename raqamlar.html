@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Raqamlar O‘yini</title>
+  <style>
+    body { background:#660033; color:white; text-align:center; font-family:Arial; }
+    .option { background:#880044; margin:10px; padding:15px; border-radius:10px; cursor:pointer; }
+    .option:hover { background:#aa0066; }
+  </style>
+</head>
+<body>
+  <h1>🔢 Raqamlar O‘yini</h1>
+  <h2 id="score">Ball: 0</h2>
+  <p id="question"></p>
+  <div id="options"></div>
+  <button onclick="location.href='index.html'">⬅️ Orqaga</button>
+
+  <script>
+    let score=0, currentQuestion=0;
+
+    const questions=[
+      {text:"2 + 3 = ?", options:[{answer:"4",correct:false},{answer:"5",correct:true},{answer:"6",correct:false}]},
+      {text:"2 + 2 = ?", options:[{answer:"4",correct:true},{answer:"3",correct:false},{answer:"5",correct:false}]},
+     { text: "2 + 2 = ?", options:[
+  {answer:"4", correct:true},
+  {answer:"3", correct:false},
+  {answer:"5", correct:false}
+]},
+{ text: "5 + 7 = ?", options:[
+  {answer:"12", correct:true},
+  {answer:"11", correct:false},
+  {answer:"13", correct:false}
+]},
+{ text: "10 - 4 = ?", options:[
+  {answer:"6", correct:true},
+  {answer:"5", correct:false},
+  {answer:"7", correct:false}
+]},
+{ text: "9 - 3 = ?", options:[
+  {answer:"6", correct:true},
+  {answer:"5", correct:false},
+  {answer:"7", correct:false}
+]},
+{ text: "7 × 3 = ?", options:[
+  {answer:"21", correct:true},
+  {answer:"20", correct:false},
+  {answer:"24", correct:false}
+]},
+{ text: "6 × 6 = ?", options:[
+  {answer:"36", correct:true},
+  {answer:"30", correct:false},
+  {answer:"42", correct:false}
+]},
+{ text: "12 ÷ 4 = ?", options:[
+  {answer:"3", correct:true},
+  {answer:"2", correct:false},
+  {answer:"4", correct:false}
+]},
+{ text: "15 ÷ 3 = ?", options:[
+  {answer:"5", correct:true},
+  {answer:"4", correct:false},
+  {answer:"6", correct:false}
+]},
+{ text: "8 + 9 = ?", options:[
+  {answer:"17", correct:true},
+  {answer:"16", correct:false},
+  {answer:"18", correct:false}
+]},
+{ text: "20 - 7 = ?", options:[
+  {answer:"13", correct:true},
+  {answer:"12", correct:false},
+  {answer:"14", correct:false}
+]},
+{ text: "3 × 9 = ?", options:[
+  {answer:"27", correct:true},
+  {answer:"24", correct:false},
+  {answer:"30", correct:false}
+]},
+{ text: "4 × 8 = ?", options:[
+  {answer:"32", correct:true},
+  {answer:"28", correct:false},
+  {answer:"36", correct:false}
+]},
+{ text: "18 ÷ 6 = ?", options:[
+  {answer:"3", correct:true},
+  {answer:"2", correct:false},
+  {answer:"4", correct:false}
+]},
+{ text: "25 ÷ 5 = ?", options:[
+  {answer:"5", correct:true},
+  {answer:"4", correct:false},
+  {answer:"6", correct:false}
+]},
+{ text: "11 + 12 = ?", options:[
+  {answer:"23", correct:true},
+  {answer:"22", correct:false},
+  {answer:"24", correct:false}
+]},
+{ text: "30 - 15 = ?", options:[
+  {answer:"15", correct:true},
+  {answer:"14", correct:false},
+  {answer:"16", correct:false}
+]},
+{ text: "5 × 5 = ?", options:[
+  {answer:"25", correct:true},
+  {answer:"20", correct:false},
+  {answer:"30", correct:false}
+]},
+{ text: "9 × 4 = ?", options:[
+  {answer:"36", correct:true},
+  {answer:"32", correct:false},
+  {answer:"40", correct:false}
+]},
+{ text: "40 ÷ 8 = ?", options:[
+  {answer:"5", correct:true},
+  {answer:"4", correct:false},
+  {answer:"6", correct:false}
+]},
+{ text: "21 ÷ 7 = ?", options:[
+  {answer:"3", correct:true},
+  {answer:"2", correct:false},
+  {answer:"4", correct:false}
+]},
+{ text: "13 + 14 = ?", options:[
+  {answer:"27", correct:true},
+  {answer:"26", correct:false},
+  {answer:"28", correct:false}
+]},
+{ text: "50 - 25 = ?", options:[
+  {answer:"25", correct:true},
+  {answer:"24", correct:false},
+  {answer:"26", correct:false}
+]},
+{ text: "6 × 7 = ?", options:[
+  {answer:"42", correct:true},
+  {answer:"36", correct:false},
+  {answer:"48", correct:false}
+]},
+{ text: "8 × 8 = ?", options:[
+  {answer:"64", correct:true},
+  {answer:"60", correct:false},
+  {answer:"72", correct:false}
+]},
+{ text: "56 ÷ 7 = ?", options:[
+  {answer:"8", correct:true},
+  {answer:"7", correct:false},
+  {answer:"9", correct:false}
+]},
+{ text: "81 ÷ 9 = ?", options:[
+  {answer:"9", correct:true},
+  {answer:"8", correct:false},
+  {answer:"10", correct:false}
+]},
+{ text: "14 + 15 = ?", options:[
+  {answer:"29", correct:true},
+  {answer:"28", correct:false},
+  {answer:"30", correct:false}
+]},
+{ text: "100 - 50 = ?", options:[
+  {answer:"50", correct:true},
+  {answer:"49", correct:false},
+  {answer:"51", correct:false}
+]},
+{ text: "12 × 12 = ?", options:[
+  {answer:"144", correct:true},
+  {answer:"120", correct:false},
+  {answer:"132", correct:false}
+]},
+{ text: "90 ÷ 10 = ?", options:[
+  {answer:"9", correct:true},
+  {answer:"8", correct:false},
+  {answer:"10", correct:false}
+]},
+{ text: "33 + 44 = ?", options:[
+  {answer:"77", correct:true},
+  {answer:"76", correct:false},
+  {answer:"78", correct:false}
+]},
+{ text: "200 - 75 = ?", options:[
+  {answer:"125", correct:true},
+  {answer:"124", correct:false},
+  {answer:"126", correct:false}
+]},
+{ text: "15 × 3 = ?", options:[
+  {answer:"45", correct:true},
+  {answer:"40", correct:false},
+  {answer:"50", correct:false}
+]},
+{ text: "72 ÷ 12 = ?", options:[
+  {answer:"6", correct:true},
+  {answer:"5", correct:false},
+  {answer:"7", correct:false}
+]},
+{ text: "22 + 33 = ?", options:[
+  {answer:"55", correct:true},
+  {answer:"54", correct:false},
+  {answer:"56", correct:false}
+]},
+{ text: "60 - 18 = ?", options:[
+  {answer:"42", correct:true},
+  {answer:"41", correct:false},
+  {answer:"43", correct:false}
+]},
+{ text: "9 × 9 = ?", options:[
+  {answer:"81", correct:true},
+  {answer:"72", correct:false},
+  {answer:"90", correct:false}
+]},
+{ text: "144 ÷ 12 = ?", options:[
+  {answer:"12", correct:true},
+  {answer:"11", correct:false},
+  {answer:"13", correct:false}
+]},
+{ text: "100 ÷ 25 = ?", options:[
+  {answer:"4", correct:true},
+  {answer:"3", correct:false},
+  {answer:"5", correct:false}
+]},
+{ text: "18 + 22 = ?", options:[
+  {answer:"40", correct:true},
+  {answer:"39", correct:false},
+  {answer:"41", correct:false}
+]},
+
+      {text:"5 + 7 = ?", options:[{answer:"12",correct:true},{answer:"11",correct:false},{answer:"13",correct:false}]},
+      {text:"10 - 4 = ?", options:[{answer:"6",correct:true},{answer:"5",correct:false},{answer:"7",correct:false}]},
+      {text:"7 × 3 = ?", options:[{answer:"21",correct:true},{answer:"20",correct:false},{answer:"24",correct:false}]},
+      {text:"12 ÷ 4 = ?", options:[{answer:"3",correct:true},{answer:"2",correct:false},{answer:"4",correct:false}]}
+      // 👉 Sen bu yerga 40 ta savol qo‘shib ketaverasan
+    ];
+
+    // Variantlarni aralashtirish funksiyasi
+    function shuffle(array){
+      for(let i=array.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [array[i],array[j]]=[array[j],array[i]];
+      }
+      return array;
+    }
+
+    function showQuestion(){
+      document.getElementById("question").innerText=questions[currentQuestion].text;
+      let optionsDiv=document.getElementById("options"); optionsDiv.innerHTML="";
+      let shuffled=shuffle([...questions[currentQuestion].options]); // 👉 variantlar random
+      shuffled.forEach(opt=>{
+        let btn=document.createElement("div");
+        btn.className="option"; btn.innerText=opt.answer;
+        btn.onclick=()=>checkAnswer(opt.correct);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(correct){
+      if(correct){score++; alert("To‘g‘ri!");} else {alert("Xato!");}
+      document.getElementById('score').innerText="Ball: "+score;
+      currentQuestion++;
+      if(currentQuestion<questions.length){showQuestion();}
+      else {alert("O‘yin tugadi! Yakuniy ball: "+score);}
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
+<script>
+  // Kamalak fon animatsiyasi
+  const rainbowStyle=document.createElement("style");
+  rainbowStyle.innerHTML=`
+    body {
+      background: linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet);
+      background-size: 400% 400%;
+      animation: rainbowMove 20s ease infinite;
+    }
+    @keyframes rainbowMove {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+    .star {
+      position: fixed;
+      font-size: 24px;
+      animation: flyStar 4s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes flyStar {
+      0% { transform: scale(1) translateY(0); opacity:1; }
+      100% { transform: scale(3) translateY(-400px); opacity:0; }
+    }
+    .bombText {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 48px;
+      font-weight: bold;
+      color: red;
+      animation: bombExplode 1.2s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes bombExplode {
+      0% { transform: translate(-50%, -50%) scale(1); opacity:1; color:red; }
+      50% { transform: translate(-50%, -50%) scale(2); opacity:0.8; color:orange; }
+      100% { transform: translate(-50%, -50%) scale(3); opacity:0; color:yellow; }
+    }
+    .particle {
+      position: fixed;
+      font-size: 20px;
+      animation: fall 1.5s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0); opacity:1; }
+      100% { transform: translateY(200px); opacity:0; }
+    }
+  `;
+  document.head.appendChild(rainbowStyle);
+
+  // Yulduzcha mushakbozlik
+  function showStars(){
+    for(let i=0;i<450;i++){ // juda ko‘p yulduzcha
+      let star=document.createElement("div");
+      star.className="star";
+      star.innerText="★";
+      star.style.left=Math.random()*100+"vw";
+      star.style.top=Math.random()*100+"vh";
+      star.style.color=["yellow","white","gold","lightblue","pink","violet"][Math.floor(Math.random()*6)];
+      document.body.appendChild(star);
+      setTimeout(()=>star.remove(),50000);
+    }
+  }
+
+  // Bomba portlashi
+  function showBomb(){
+    let bomb=document.createElement("div");
+    bomb.className="bombText";
+    bomb.innerText="😱Afsus,☠️Xato!";
+    document.body.appendChild(bomb);
+    setTimeout(()=>bomb.remove(),1200);
+
+    // Kamalak zarrachalar
+    for(let i=0;i<200;i++){
+      let p=document.createElement("div");
+      p.className="particle";
+      p.innerText="☠️";
+      p.style.left=Math.random()*100+"vw";
+      p.style.top=Math.random()*100+"vh";
+      p.style.color=["red","orange","yellow","green","blue","indigo","violet"][Math.floor(Math.random()*7)];
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),3500);
+    }
+  }
+
+  // checkAnswer funksiyasini yangilash
+  function checkAnswer(correct){
+    if(correct){
+      score++;
+      document.getElementById('score').innerText="Ball: "+score;
+      showStars(); // >✨ yulduzcha mushakbozlik
+    } else {
+      showBomb(); // 💣 bomba portlashi
+    }
+    currentQuestion++;
+    if(currentQuestion<questions.length){
+      showQuestion();
+    } else {
+      alert("O‘yin tugadi! Yakuniy ball: "+score);
+    }
+  }
+</script>

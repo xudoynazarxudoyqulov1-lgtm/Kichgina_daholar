@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Topishmoqlar O‘yini</title>
+  <style>
+    body { background:#333366; color:white; text-align:center; font-family:Arial; }
+    .option { background:#444488; margin:10px; padding:15px; border-radius:10px; cursor:pointer; }
+    .option:hover { background:#6666aa; }
+  </style>
+</head>
+<body>
+  <h1>🧩 Topishmoqlar O‘yini</h1>
+  <h2 id="score">Ball: 0</h2>
+  <p id="question"></p>
+  <div id="options"></div>
+  <button onclick="location.href='index.html'">⬅️ Orqaga</button>
+
+  <script>
+    let score=0, currentQuestion=0;
+
+    const questions=[
+      { text:"Til yo‘q, lekin gapiradi. Bu nima?", options:[
+  {answer:"Kitob / Book / Книга", correct:true},
+  {answer:"Telefon / Phone / Телефон", correct:false},
+  {answer:"Radio / Radio / Радио", correct:false}
+]},
+{ text:"Ko‘rinmaydi, ammo dunyoni yoritadi. Bu nima?", options:[
+  {answer:"Quyosh / Sun / Солнце", correct:true},
+  {answer:"Yulduz / Star / Звезда", correct:false},
+  {answer:"Chiroq / Lamp / Лампа", correct:false}
+]},
+{ text:"Qanotsiz uchadi, oyoqsiz yuguradi. Bu nima?", options:[
+  {answer:"Shamol / Wind / Ветер", correct:true},
+  {answer:"Qush / Bird / Птица", correct:false},
+  {answer:"Samolyot / Plane / Самолёт", correct:false}
+]},
+{ text:"Ko‘zi yo‘q, ammo ko‘rsatadi. Bu nima?", options:[
+  {answer:"Ko‘zgu / Mirror / Зеркало", correct:true},
+  {answer:"Chiroq / Lamp / Лампа", correct:false},
+  {answer:"Kitob / Book / Книга", correct:false}
+]},
+{ text:"Qancha olsang, shuncha ortadi. Bu nima?", options:[
+  {answer:"Bilim / Knowledge / Знание", correct:true},
+  {answer:"Pul / Money / Деньги", correct:false},
+  {answer:"Oziq / Food / Еда", correct:false}
+]},
+{ text:"Oyoqsiz yuradi, qanotsiz uchadi. Bu nima?", options:[
+  {answer:"Vaqt / Time / Время", correct:true},
+  {answer:"Shamol / Wind / Ветер", correct:false},
+  {answer:"Bulut / Cloud / Облако", correct:false}
+]},
+{ text:"Uyni bezaydi, ammo gapirmaydi. Bu nima?", options:[
+  {answer:"Gul / Flower / Цветок", correct:true},
+  {answer:"Chiroq / Lamp / Лампа", correct:false},
+  {answer:"Rasm / Picture / Картина", correct:false}
+]},
+{ text:"O‘zi qora, ichida oq. Bu nima?", options:[
+  {answer:"Qalam / Pencil / Карандаш", correct:true},
+  {answer:"Kitob / Book / Книга", correct:false},
+  {answer:"Telefon / Phone / Телефон", correct:false}
+]},
+{ text:"O‘zi kichkina, ovozi katta. Bu nima?", options:[
+  {answer:"Chumchuq / Sparrow / Воробей", correct:true},
+  {answer:"Mushuk / Cat / Кошка", correct:false},
+  {answer:"Qo‘ng‘iz / Beetle / Жук", correct:false}
+]},
+{ text:"O‘zi ko‘rinmaydi, ammo hamma eshitadi. Bu nima?", options:[
+  {answer:"Ovoz / Sound / Звук", correct:true},
+  {answer:"Shamol / Wind / Ветер", correct:false},
+  {answer:"Radio / Radio / Радио", correct:false}
+]},
+{ text:"O‘zi yashil, ichida qizil. Bu nima?", options:[
+  {answer:"Tarvuz / Watermelon / Арбуз", correct:true},
+  {answer:"Olma / Apple / Яблоко", correct:false},
+  {answer:"Uzum / Grapes / Виноград", correct:false}
+]},
+{ text:"O‘zi oq, ichida sariq. Bu nima?", options:[
+  {answer:"Tuxum / Egg / Яйцо", correct:true},
+  {answer:"Qand / Sugar / Сахар", correct:false},
+  {answer:"Piyoz / Onion / Лук", correct:false}
+]},
+{ text:"O‘zi yumaloq, kechasi chiqadi. Bu nima?", options:[
+  {answer:"Oy / Moon / Луна", correct:true},
+  {answer:"Quyosh / Sun / Солнце", correct:false},
+  {answer:"Yulduz / Star / Звезда", correct:false}
+]},
+{ text:"O‘zi oq, yerda yotadi. Bu nima?", options:[
+  {answer:"Qor / Snow / Снег", correct:true},
+  {answer:"Tuz / Salt / Соль", correct:false},
+  {answer:"Un / Flour / Мука", correct:false}
+]},
+{ text:"O‘zi qora, ichida oq suyuqlik. Bu nima?", options:[
+  {answer:"Ruchka / Pen / Ручка", correct:true},
+  {answer:"Telefon / Phone / Телефон", correct:false},
+  {answer:"Chiroq / Lamp / Лампа", correct:false}
+]},
+{ text:"O‘zi uzun, odamlarni tashiydi. Bu nima?", options:[
+  {answer:"Poyezd / Train / Поезд", correct:true},
+  {answer:"Mashina / Car / Машина", correct:false},
+  {answer:"Ot / Horse / Лошадь", correct:false}
+]},
+{ text:"O‘zi ko‘rinmaydi, ammo hamma sezadi. Bu nima?", options:[
+  {answer:"Havo / Air / Воздух", correct:true},
+  {answer:"Shamol / Wind / Ветер", correct:false},
+  {answer:"Ovoz / Sound / Звук", correct:false}
+]},
+{ text:"O‘zi qattiq, suvda suzadi. Bu nima?", options:[
+  {answer:"Kema / Ship / Корабль", correct:true},
+  {answer:"Ot / Horse / Лошадь", correct:false},
+  {answer:"Samolyot / Plane / Самолёт", correct:false}
+]},
+
+{ text:"O‘zi qora, ichida oq. Bu nima?", options:[
+  {answer:"Gazeta / Newspaper / Газета", correct:true},
+  {answer:"Kitob / Book / Книга", correct:false},
+  {answer:"Qalam / Pencil / Карандаш", correct:false}
+]},
+{ text:"O‘zi yumaloq, odamlar tepadi. Bu nima?", options:[
+  {answer:"To‘p / Ball / Мяч", correct:true},
+  {answer:"Oy / Moon / Луна", correct:false},
+  {answer:"Olma / Apple / Яблоко", correct:false}
+]},
+];
+    // Variantlarni aralashtirish funksiyasi
+    function shuffle(array){
+      for(let i=array.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [array[i],array[j]]=[array[j],array[i]];
+      }
+      return array;
+    }
+
+    function showQuestion(){
+      document.getElementById("question").innerText=questions[currentQuestion].text;
+      let optionsDiv=document.getElementById("options"); optionsDiv.innerHTML="";
+      let shuffled=shuffle([...questions[currentQuestion].options]); // 👉 variantlar random
+      shuffled.forEach(opt=>{
+        let btn=document.createElement("div");
+        btn.className="option"; btn.innerText=opt.answer;
+        btn.onclick=()=>checkAnswer(opt.correct);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(correct){
+      if(correct){score++; alert("To‘g‘ri!");} else {alert("Xato!");}
+      document.getElementById('score').innerText="Ball: "+score;
+      currentQuestion++;
+      if(currentQuestion<questions.length){showQuestion();}
+      else {alert("O‘yin tugadi! Yakuniy ball: "+score);}
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
+<script>
+  // Kamalak fon animatsiyasi
+  const rainbowStyle=document.createElement("style");
+  rainbowStyle.innerHTML=`
+    body {
+      background: linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet);
+      background-size: 400% 400%;
+      animation: rainbowMove 20s ease infinite;
+    }
+    @keyframes rainbowMove {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+    .star {
+      position: fixed;
+      font-size: 24px;
+      animation: flyStar 4s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes flyStar {
+      0% { transform: scale(1) translateY(0); opacity:1; }
+      100% { transform: scale(3) translateY(-400px); opacity:0; }
+    }
+    .bombText {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 48px;
+      font-weight: bold;
+      color: red;
+      animation: bombExplode 1.2s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes bombExplode {
+      0% { transform: translate(-50%, -50%) scale(1); opacity:1; color:red; }
+      50% { transform: translate(-50%, -50%) scale(2); opacity:0.8; color:orange; }
+      100% { transform: translate(-50%, -50%) scale(3); opacity:0; color:yellow; }
+    }
+    .particle {
+      position: fixed;
+      font-size: 20px;
+      animation: fall 1.5s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0); opacity:1; }
+      100% { transform: translateY(200px); opacity:0; }
+    }
+  `;
+  document.head.appendChild(rainbowStyle);
+
+  // Yulduzcha mushakbozlik
+  function showStars(){
+    for(let i=0;i<450;i++){ // juda ko‘p yulduzcha
+      let star=document.createElement("div");
+      star.className="star";
+      star.innerText="★";
+      star.style.left=Math.random()*100+"vw";
+      star.style.top=Math.random()*100+"vh";
+      star.style.color=["yellow","white","gold","lightblue","pink","violet"][Math.floor(Math.random()*6)];
+      document.body.appendChild(star);
+      setTimeout(()=>star.remove(),50000);
+    }
+  }
+
+  // Bomba portlashi
+  function showBomb(){
+    let bomb=document.createElement("div");
+    bomb.className="bombText";
+    bomb.innerText="😱Afsus,☠️Xato!";
+    document.body.appendChild(bomb);
+    setTimeout(()=>bomb.remove(),1200);
+
+    // Kamalak zarrachalar
+    for(let i=0;i<200;i++){
+      let p=document.createElement("div");
+      p.className="particle";
+      p.innerText="☠️";
+      p.style.left=Math.random()*100+"vw";
+      p.style.top=Math.random()*100+"vh";
+      p.style.color=["red","orange","yellow","green","blue","indigo","violet"][Math.floor(Math.random()*7)];
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),3500);
+    }
+  }
+
+  // checkAnswer funksiyasini yangilash
+  function checkAnswer(correct){
+    if(correct){
+      score++;
+      document.getElementById('score').innerText="Ball: "+score;
+      showStars(); // >✨ yulduzcha mushakbozlik
+    } else {
+      showBomb(); // 💣 bomba portlashi
+    }
+    currentQuestion++;
+    if(currentQuestion<questions.length){
+      showQuestion();
+    } else {
+      alert("O‘yin tugadi! Yakuniy ball: "+score);
+    }
+  }
+</script>

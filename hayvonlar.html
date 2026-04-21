@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8">
+  <title>Hayvonlar O‘yini</title>
+  <style>
+    body { background:#003366; color:white; text-align:center; font-family:Arial; }
+    .option { background:#004488; margin:10px; padding:15px; border-radius:10px; cursor:pointer; }
+    .option:hover { background:#0066aa; }
+  </style>
+</head>
+<body>
+  <h1>🦁 Hayvonlar O‘yini</h1>
+  <h2 id="score">Ball: 0</h2>
+  <p id="question"></p>
+  <div id="options"></div>
+  <button onclick="location.href='index.html'">⬅️ Orqaga</button>
+
+  <script>
+    let score=0, currentQuestion=0;
+
+    const questions=[
+      {text:"Qaysi hayvon suvda yashaydi?", options:[
+        {answer:"Baliq / Fish / Рыба", correct:true},
+        {answer:"Qush / Bird / Птица", correct:false},
+        {answer:"Sher / Lion / Лев", correct:false}
+      ]},
+      {text:"Qaysi hayvon uchadi?", options:[
+        {answer:"Qush / Bird / Птица", correct:true},
+        {answer:"It / Dog / Собака", correct:false},
+        {answer:"Baliq / Fish / Рыба", correct:false}
+      ]},
+      {text:"Qaysi hayvon uy hayvoni?", options:[
+        {answer:"It / Dog / Собака", correct:true},
+        {answer:"Sher / Lion / Лев", correct:false},
+        {answer:"Baliq / Fish / Рыба", correct:false}
+      ]},
+      {text:"Qaysi hayvon sut beradi?", options:[
+        {answer:"Sigir / Cow / Корова", correct:true},
+        {answer:"Ot / Horse / Лошадь", correct:false},
+        {answer:"Qush / Bird / Птица", correct:false}
+      ]},
+      {text:"Qaysi hayvon o‘rmonda yashaydi?", options:[
+        {answer:"Sher / Lion / Лев", correct:true},
+        {answer:"It / Dog / Собака", correct:false},
+        {answer:"Baliq / Fish / Рыба", correct:false}
+      ]},
+      {text:"Qaysi hayvon cho‘lda yashaydi?", options:[
+        {answer:"Tuya / Camel / Верблюд", correct:true},
+        {answer:"Ot / Horse / Лошадь", correct:false},
+        {answer:"Sigir / Cow / Корова", correct:false}
+      ]},
+      {text:"Qaysi hayvon tez yuguradi?", options:[
+        {answer:"Ot / Horse / Лошадь", correct:true},
+        {answer:"Sigir / Cow / Корова", correct:false},
+        {answer:"Tovuq / Chicken / Курица", correct:false}
+      ]},
+      {text:"Qaysi hayvon eng katta?", options:[
+        {answer:"Fil / Elephant / Слон", correct:true},
+        {answer:"Ot / Horse / Лошадь", correct:false},
+        {answer:"Sigir / Cow / Корова", correct:false}
+      ]},
+      {text:"Qaysi hayvon eng baland bo‘yli?", options:[
+        {answer:"Jirafa / Giraffe / Жираф", correct:true},
+        {answer:"Fil / Elephant / Слон", correct:false},
+        {answer:"Ot / Horse / Лошадь", correct:false}
+      ]},
+{ text:"Qaysi hayvon suvda yashaydi?", options:[
+  {answer:"Baliq / Fish / Рыба", correct:true},
+  {answer:"Qush / Bird / Птица", correct:false},
+  {answer:"Sher / Lion / Лев", correct:false}
+]},
+{ text:"Qaysi hayvon uchadi?", options:[
+  {answer:"Qush / Bird / Птица", correct:true},
+  {answer:"It / Dog / Собака", correct:false},
+  {answer:"Baliq / Fish / Рыба", correct:false}
+]},
+{ text:"Qaysi hayvon uy hayvoni?", options:[
+  {answer:"It / Dog / Собака", correct:true},
+  {answer:"Sher / Lion / Лев", correct:false},
+  {answer:"Baliq / Fish / Рыба", correct:false}
+]},
+{ text:"Qaysi hayvon sut beradi?", options:[
+  {answer:"Sigir / Cow / Корова", correct:true},
+  {answer:"Ot / Horse / Лошадь", correct:false},
+  {answer:"Qush / Bird / Птица", correct:false}
+]},
+{ text:"Qaysi hayvon o‘rmonda yashaydi?", options:[
+  {answer:"Sher / Lion / Лев", correct:true},
+  {answer:"It / Dog / Собака", correct:false},
+  {answer:"Baliq / Fish / Рыба", correct:false}
+]},
+{ text:"Qaysi hayvon cho‘lda yashaydi?", options:[
+  {answer:"Tuya / Camel / Верблюд", correct:true},
+  {answer:"Ot / Horse / Лошадь", correct:false},
+  {answer:"Sigir / Cow / Корова", correct:false}
+]},
+{ text:"Qaysi hayvon tez yuguradi?", options:[
+  {answer:"Ot / Horse / Лошадь", correct:true},
+  {answer:"Sigir / Cow / Корова", correct:false},
+  {answer:"Tovuq / Chicken / Курица", correct:false}
+]},
+{ text:"Qaysi hayvon eng katta?", options:[
+  {answer:"Fil / Elephant / Слон", correct:true},
+  {answer:"Ot / Horse / Лошадь", correct:false},
+  {answer:"Sigir / Cow / Корова", correct:false}
+]},
+{ text:"Qaysi hayvon eng baland bo‘yli?", options:[
+  {answer:"Jirafa / Giraffe / Жираф", correct:true},
+  {answer:"Fil / Elephant / Слон", correct:false},
+  {answer:"Ot / Horse / Лошадь", correct:false}
+]},
+{ text:"Qaysi hayvon tuxum qo‘yadi?", options:[
+  {answer:"Qush / Bird / Птица", correct:true},
+  {answer:"It / Dog / Собака", correct:false},
+  {answer:"Sigir / Cow / Корова", correct:false}
+]},
+{ text:"Qaysi hayvon odamga eng yaqin?", options:[
+  {answer:"Maymun / Monkey / Обезьяна", correct:true},
+  {answer:"Fil / Elephant / Слон", correct:false},
+  {answer:"Ot / Horse / Лошадь", correct:false}
+]},
+{ text:"Qaysi hayvon eng sodiq?", options:[
+  {answer:"It / Dog / Собака", correct:true},
+  {answer:"Mushuk / Cat / Кошка", correct:false},
+  {answer:"Qush / Bird / Птица", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p odamga yordam beradi?", options:[
+  {answer:"Ot / Horse / Лошадь", correct:true},
+  {answer:"Sher / Lion / Лев", correct:false},
+  {answer:"Baliq / Fish / Рыба", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p ovqat yeydi?", options:[
+  {answer:"Fil / Elephant / Слон", correct:true},
+  {answer:"Ot / Horse / Лошадь", correct:false},
+  {answer:"Sigir / Cow / Корова", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p sut beradi?", options:[
+  {answer:"Sigir / Cow / Корова", correct:true},
+  {answer:"Qo‘y / Sheep / Овца", correct:false},
+  {answer:"Ot / Horse / Лошадь", correct:false}
+]},
+{ text:"Qaysi hayvon odamni qo‘riqlaydi?", options:[
+  {answer:"It / Dog / Собака", correct:true},
+  {answer:"Mushuk / Cat / Кошка", correct:false},
+  {answer:"Qush / Bird / Птица", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p go‘sht beradi?", options:[
+  {answer:"Qo‘y / Sheep / Овца", correct:true},
+  {answer:"Ot / Horse / Лошадь", correct:false},
+  {answer:"Sigir / Cow / Корова", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p jun beradi?", options:[
+  {answer:"Qo‘y / Sheep / Овца", correct:true},
+  {answer:"Sigir / Cow / Корова", correct:false},
+  {answer:"Ot / Horse / Лошадь", correct:false}
+]},
+{ text:"Qaysi hayvon odamni tashiydi?", options:[
+  {answer:"Ot / Horse / Лошадь", correct:true},
+  {answer:"Sigir / Cow / Корова", correct:false},
+  {answer:"Tuya / Camel / Верблюд", correct:false}
+]},
+{ text:"Qaysi hayvon cho‘lda odamni tashiydi?", options:[
+  {answer:"Tuya / Camel / Верблюд", correct:true},
+  {answer:"Ot / Horse / Лошадь", correct:false},
+  {answer:"Sigir / Cow / Корова", correct:false}
+]},
+{ text:"Qaysi hayvon odamni qo‘rqitadi?", options:[
+  {answer:"Sher / Lion / Лев", correct:true},
+  {answer:"It / Dog / Собака", correct:false},
+  {answer:"Mushuk / Cat / Кошка", correct:false}
+]},
+{ text:"Qaysi hayvon odamni sevdiradi?", options:[
+  {answer:"Mushuk / Cat / Кошка", correct:true},
+  {answer:"It / Dog / Собака", correct:false},
+  {answer:"Qush / Bird / Птица", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p odamni tashiydi?", options:[
+  {answer:"Ot / Horse / Лошадь", correct:true},
+  {answer:"Sigir / Cow / Корова", correct:false},
+  {answer:"Tuya / Camel / Верблюд", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p ovlaydi?", options:[
+  {answer:"Sher / Lion / Лев", correct:true},
+  {answer:"It / Dog / Собака", correct:false},
+  {answer:"Qush / Bird / Птица", correct:false}
+]},
+{ text:"Qaysi hayvon odamni himoya qiladi?", options:[
+  {answer:"It / Dog / Собака", correct:true},
+  {answer:"Mushuk / Cat / Кошка", correct:false},
+  {answer:"Ot / Horse / Лошадь", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p odamni tashiydi?", options:[
+  {answer:"Tuya / Camel / Верблюд", correct:true},
+  {answer:"Ot / Horse / Лошадь", correct:false},
+  {answer:"Sigir / Cow / Корова", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p odamni qo‘riqlaydi?", options:[
+  {answer:"It / Dog / Собака", correct:true},
+  {answer:"Mushuk / Cat / Кошка", correct:false},
+  {answer:"Qush / Bird / Птица", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p odamni tashiydi?", options:[
+  {answer:"Ot / Horse / Лошадь", correct:true},
+  {answer:"Sigir / Cow / Корова", correct:false},
+  {answer:"Tuya / Camel / Верблюд", correct:false}
+]},
+{ text:"Qaysi hayvon eng ko‘p odamni ovlaydi?", options:[
+  {answer:"Sher / Lion / Лев", correct:true},
+  {answer:"It / Dog / Собака", correct:false},
+  {answer:"Qush / Bird / Птица", correct:false}
+]},
+      {text:"Qaysi hayvon tuxum qo‘yadi?", options:[
+        {answer:"Qush / Bird / Птица", correct:true},
+        {answer:"It / Dog / Собака", correct:false},
+        {answer:"Sigir / Cow / Корова", correct:false}
+      ]},
+      // 👉 shu tarzda 40 ta savol yozib ketaverasan
+      // Men senga 10 ta misol berdim, sen xuddi shu formatda yana 30 ta qo‘shib 40 ta qilasan
+    ];
+
+    // Variantlarni aralashtirish
+    function shuffle(array){
+      for(let i=array.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [array[i],array[j]]=[array[j],array[i]];
+      }
+      return array;
+    }
+
+    function showQuestion(){
+      document.getElementById("question").innerText=questions[currentQuestion].text;
+      let optionsDiv=document.getElementById("options"); optionsDiv.innerHTML="";
+      let shuffled=shuffle([...questions[currentQuestion].options]); // random joylash
+      shuffled.forEach(opt=>{
+        let btn=document.createElement("div");
+        btn.className="option"; btn.innerText=opt.answer;
+        btn.onclick=()=>checkAnswer(opt.correct);
+        optionsDiv.appendChild(btn);
+      });
+    }
+
+    function checkAnswer(correct){
+      if(correct){score++; alert("To‘g‘ri!");} else {alert("Xato!");}
+      document.getElementById('score').innerText="Ball: "+score;
+      currentQuestion++;
+      if(currentQuestion<questions.length){showQuestion();}
+      else {alert("O‘yin tugadi! Yakuniy ball: "+score);}
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
+<script>
+  // Kamalak fon animatsiyasi
+  const rainbowStyle=document.createElement("style");
+  rainbowStyle.innerHTML=`
+    body {
+      background: linear-gradient(270deg, red, orange, yellow, green, blue, indigo, violet);
+      background-size: 400% 400%;
+      animation: rainbowMove 20s ease infinite;
+    }
+    @keyframes rainbowMove {
+      0% {background-position:0% 50%;}
+      50% {background-position:100% 50%;}
+      100% {background-position:0% 50%;}
+    }
+    .star {
+      position: fixed;
+      font-size: 24px;
+      animation: flyStar 4s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes flyStar {
+      0% { transform: scale(1) translateY(0); opacity:1; }
+      100% { transform: scale(3) translateY(-400px); opacity:0; }
+    }
+    .bombText {
+      position: fixed;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 48px;
+      font-weight: bold;
+      color: red;
+      animation: bombExplode 1.2s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes bombExplode {
+      0% { transform: translate(-50%, -50%) scale(1); opacity:1; color:red; }
+      50% { transform: translate(-50%, -50%) scale(2); opacity:0.8; color:orange; }
+      100% { transform: translate(-50%, -50%) scale(3); opacity:0; color:yellow; }
+    }
+    .particle {
+      position: fixed;
+      font-size: 20px;
+      animation: fall 1.5s ease-out forwards;
+      pointer-events:none;
+    }
+    @keyframes fall {
+      0% { transform: translateY(0); opacity:1; }
+      100% { transform: translateY(200px); opacity:0; }
+    }
+  `;
+  document.head.appendChild(rainbowStyle);
+
+  // Yulduzcha mushakbozlik
+  function showStars(){
+    for(let i=0;i<450;i++){ // juda ko‘p yulduzcha
+      let star=document.createElement("div");
+      star.className="star";
+      star.innerText="★";
+      star.style.left=Math.random()*100+"vw";
+      star.style.top=Math.random()*100+"vh";
+      star.style.color=["yellow","white","gold","lightblue","pink","violet"][Math.floor(Math.random()*6)];
+      document.body.appendChild(star);
+      setTimeout(()=>star.remove(),50000);
+    }
+  }
+
+  // Bomba portlashi
+  function showBomb(){
+    let bomb=document.createElement("div");
+    bomb.className="bombText";
+    bomb.innerText="😱Afsus,☠️Xato!";
+    document.body.appendChild(bomb);
+    setTimeout(()=>bomb.remove(),1200);
+
+    // Kamalak zarrachalar
+    for(let i=0;i<200;i++){
+      let p=document.createElement("div");
+      p.className="particle";
+      p.innerText="☠️";
+      p.style.left=Math.random()*100+"vw";
+      p.style.top=Math.random()*100+"vh";
+      p.style.color=["red","orange","yellow","green","blue","indigo","violet"][Math.floor(Math.random()*7)];
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),3500);
+    }
+  }
+
+  // checkAnswer funksiyasini yangilash
+  function checkAnswer(correct){
+    if(correct){
+      score++;
+      document.getElementById('score').innerText="Ball: "+score;
+      showStars(); // >✨ yulduzcha mushakbozlik
+    } else {
+      showBomb(); // 💣 bomba portlashi
+    }
+    currentQuestion++;
+    if(currentQuestion<questions.length){
+      showQuestion();
+    } else {
+      alert("O‘yin tugadi! Yakuniy ball: "+score);
+    }
+  }
+</script>
